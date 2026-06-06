@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Los Santos-2 | WTLS-2 SAMP Server</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Color Variables — Premium Dark Theme (Aesthetic, Non-Neon) */
+        :root {
+            --cyan: #00b8d9;
+            --cyan-glow: rgba(0, 184, 217, 0.15);
+            --cyan-dim: #007fa3;
+            --pink: #e8006a;
+            --pink-glow: rgba(232, 0, 106, 0.12);
+            --pink-dim: #ff4d94;
+            --bg-main: #0b0f12;
+            --bg-soft: #12181f;
+            --bg-card: #17202a;
+            --surface: #1c2631;
+            --border: #243342;
+            --border-pink: #3d2235;
+            --text-main: #f1f5f9;
+            --text-sub: #94a3b8;
+            --text-muted: #64748b;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-main);
+            color: var(--text-main);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Soft, sophisticated ambient atmospheric lighting */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -150px;
+            right: -150px;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, radial-gradient, rgba(0, 184, 217, 0.05) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+            border-radius: 50%;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            bottom: -150px;
+            left: -150px;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(232, 0, 106, 0.04) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+            border-radius: 50%;
+        }
+
+        .content { position: relative; z-index: 1; }
+
+        /* ── HEADER ── */
+        header {
+            background: rgba(11, 15, 18, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding: 1.1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+        }
+
+        .logo-text { display: flex; flex-direction: column; }
+
+        .logo-text h1 {
+            font-size: 1.8rem;
+            background: linear-gradient(90deg, var(--cyan), var(--pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-text p {
+            font-size: 0.7rem;
+            color: var(--text-sub);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+
+        nav { display: flex; gap: 2rem; }
+
+        nav a {
+            color: var(--text-sub);
+            text-decoration: none;
+            font-weight: 600;
+            position: relative;
+            transition: color 0.25s;
+            font-size: 0.9rem;
+            letter-spacing: 0.3px;
+        }
+
+        nav a:hover { color: var(--cyan); }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--cyan), var(--pink));
+            transition: width 0.3s ease;
+            border-radius: 2px;
+        }
+
+        nav a:hover::after { width: 100%; }
+
+        /* ── HERO ── */
+        .hero {
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(rgba(11, 15, 18, 0.75), rgba(11, 15, 18, 0.85)), url('https://www.gta-multiplayer.cz/downloads/wallpapers/widescreen/wallpaper-wtls-artwork-3-1680x1050.jpg') no-repeat center center/cover;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-pill {
+            display: inline-block;
+            background: rgba(0, 184, 217, 0.1);
+            color: var(--cyan);
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 0.4rem 1.2rem;
+            border-radius: 50px;
+            margin-bottom: 1.2rem;
+            border: 1px solid rgba(0, 184, 217, 0.2);
+        }
+
+        .hero h2 {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, #ffffff 30%, var(--cyan) 70%, var(--pink) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            line-height: 1.1;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-sub);
+            margin-bottom: 2.5rem;
+            font-weight: 400;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.4rem;
+            font-size: 0.95rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, var(--cyan), var(--cyan-dim));
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(0, 184, 217, 0.25);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(0, 184, 217, 0.4);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(90deg, var(--pink), var(--pink-dim));
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(232, 0, 106, 0.2);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(232, 0, 106, 0.35);
+        }
+
+        /* ── SECTIONS ── */
+        .org-section,
+        .cars-section,
+        .gallery-section,
+        .leadership-section {
+            max-width: 1200px;
+            margin: 6rem auto;
+            padding: 0 2rem;
+        }
+
+        .cars-section {
+            max-width: 100%;
+            background: var(--bg-soft);
+            padding: 5rem 2rem;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .cars-section-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.6rem;
+            background: linear-gradient(90deg, var(--cyan), var(--pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.6rem;
+            font-weight: 800;
+        }
+
+        .section-title p {
+            color: var(--text-sub);
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+        }
+
+        /* ── ORG CARD ── */
+        .org-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 3.5rem;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 3rem;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .org-card:hover {
+            border-color: rgba(0, 184, 217, 0.4);
+            box-shadow: 0 12px 40px rgba(0, 184, 217, 0.1);
+        }
+
+        .org-info h3 {
+            font-size: 2.2rem;
+            color: #ffffff;
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+
+        .org-info p {
+            color: var(--text-sub);
+            line-height: 1.85;
+            margin-bottom: 1.2rem;
+            font-size: 1rem;
+        }
+
+        .org-badge {
+            display: inline-block;
+            padding: 0.4rem 1.2rem;
+            background: rgba(0, 184, 217, 0.12);
+            border: 1px solid rgba(0, 184, 217, 0.25);
+            border-radius: 50px;
+            color: var(--cyan);
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-right: 0.6rem;
+            margin-bottom: 1.2rem;
+            letter-spacing: 0.5px;
+        }
+
+        .org-badge.pink {
+            background: rgba(232, 0, 106, 0.1);
+            border-color: rgba(232, 0, 106, 0.25);
+            color: var(--pink-dim);
+        }
+
+        .org-visual {
+            height: 300px;
+            background: linear-gradient(135deg, rgba(11,15,18,0.8), rgba(28,38,49,0.9)), url('https://www.gta-multiplayer.cz/downloads/wallpapers/widescreen/wallpaper-las-venturas-1680x1050.jpg') center center/cover;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .org-logo {
+            font-size: 5rem;
+            text-shadow: 0 0 20px rgba(0,0,0,0.6);
+            animation: float 4s ease-in-out infinite;
+            z-index: 2;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50%       { transform: translateY(-15px); }
+        }
+
+        /* ── VEHICLES ── */
+        .cars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .car-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .car-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(232, 0, 106, 0.3);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .car-image-container {
+            width: 100%;
+            height: 190px;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border);
+            background: #111;
+        }
+
+        .car-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .car-card:hover .car-img {
+            transform: scale(1.06);
+        }
+
+        .car-info { padding: 1.5rem; }
+
+        .car-info h4 {
+            color: #ffffff;
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .car-info p {
+            color: var(--text-sub);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* ── SCREENSHOTS GALLERY ── */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            height: 180px;
+            background: #111;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.08);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(transparent, rgba(11, 15, 18, 0.9));
+            opacity: 0;
+            display: flex;
+            align-items: flex-end;
+            padding: 1rem;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+        .gallery-overlay p { font-size: 0.8rem; color: #fff; font-weight: 600; }
+
+        /* ── LEADERSHIP ── */
+        .leadership-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .leader-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+        }
+
+        .leader-card:hover {
+            border-color: rgba(232, 0, 106, 0.4);
+            box-shadow: 0 12px 35px rgba(232,0,106,0.15);
+            transform: translateY(-4px);
+        }
+
+        .leader-avatar {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 1.4rem;
+            background: linear-gradient(135deg, var(--cyan), var(--pink));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            box-shadow: 0 5px 15px rgba(0, 184, 217, 0.3);
+        }
+
+        .leader-card h4 {
+            font-size: 1.4rem;
+            color: #ffffff;
+            margin-bottom: 0.3rem;
+            font-weight: 800;
+        }
+
+        .leader-link {
+            color: var(--cyan);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .leader-link:hover { color: var(--pink-dim); text-decoration: underline; }
+
+        .leader-card .role {
+            color: var(--pink-dim);
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+        }
+
+        .leader-card p {
+            color: var(--text-sub);
+            font-size: 0.9rem;
+            line-height: 1.65;
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            background: var(--bg-soft);
+            border-top: 1px solid var(--border);
+            padding: 4rem 2rem 3rem;
+            text-align: center;
+        }
+
+        footer p {
+            color: var(--text-sub);
+            font-size: 0.95rem;
+            margin-bottom: 0.6rem;
+        }
+
+        footer p span {
+            background: linear-gradient(90deg, var(--cyan), var(--pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+        }
+
+        .community-mention {
+            margin-bottom: 1.5rem;
+            font-size: 0.88rem !important;
+        }
+
+        .community-mention a {
+            color: var(--cyan);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .community-mention a:hover { text-decoration: underline; color: var(--pink-dim); }
+
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .social-links a {
+            width: 46px;
+            height: 46px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a img {
+            width: 22px;
+            height: 22px;
+            object-fit: contain;
+        }
+
+        .social-links a:hover {
+            border-color: var(--cyan);
+            transform: translateY(-4px);
+            box-shadow: 0 5px 15px rgba(0, 184, 217, 0.2);
+            background: var(--border);
+        }
+
+        /* ── ANIMATIONS ── */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(25px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ── MOBILE MENU ── */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            flex-direction: column;
+            gap: 0.3rem;
+            padding: 0.5rem;
+        }
+
+        .mobile-menu-btn span {
+            width: 25px;
+            height: 2.5px;
+            background: var(--cyan);
+            display: block;
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .mobile-menu-btn.active span:nth-child(1) { transform: rotate(45deg) translate(8px, 8px); }
+        .mobile-menu-btn.active span:nth-child(2) { opacity: 0; }
+        .mobile-menu-btn.active span:nth-child(3) { transform: rotate(-45deg) translate(7px, -7px); }
+
+        .mobile-nav {
+            position: fixed;
+            top: 68px;
+            left: 0; right: 0;
+            background: rgba(11, 15, 18, 0.98);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            z-index: 99;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .mobile-nav.active { max-height: 320px; }
+
+        .mobile-nav a {
+            padding: 1.1rem 1.5rem;
+            color: var(--text-sub);
+            text-decoration: none;
+            font-weight: 600;
+            border-bottom: 1px solid var(--border);
+            transition: all 0.25s ease;
+        }
+
+        .mobile-nav a:hover {
+            background: rgba(0, 184, 217, 0.08);
+            color: var(--cyan);
+            padding-left: 2rem;
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 1024px) {
+            .hero h2 { font-size: 3rem; }
+            .org-card { grid-template-columns: 1fr; padding: 2.5rem; gap: 2rem; }
+            .section-title h2 { font-size: 2.2rem; }
+        }
+
+        @media (max-width: 768px) {
+            nav { display: none; }
+            .mobile-menu-btn { display: flex; }
+            .hero h2 { font-size: 2.2rem; }
+            .cta-buttons { flex-direction: column; gap: 1rem; }
+            .btn { width: 100%; }
+            .leadership-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="content">
+        <header>
+            <div class="header-content">
+                <a href="#" class="logo">
+                    <div class="logo-text">
+                        <h1>WTLS-2</h1>
+                        <p>SAMP Server</p>
+                    </div>
+                </a>
+                <nav id="desktop-nav">
+                    <a href="#home">Home</a>
+                    <a href="#organization">Organization</a>
+                    <a href="#vehicles">Vehicles</a>
+                    <a href="#gallery">Media</a>
+                    <a href="#leadership">Leadership</a>
+                    <a href="#footer">Contact</a>
+                </nav>
+                <button class="mobile-menu-btn" id="mobile-menu-btn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <nav class="mobile-nav" id="mobile-nav">
+                <a href="#home">Home</a>
+                <a href="#organization">Organization</a>
+                <a href="#vehicles">Vehicles</a>
+                <a href="#gallery">Media</a>
+                <a href="#leadership">Leadership</a>
+                <a href="#footer">Contact</a>
+            </nav>
+        </header>
+
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <div class="hero-pill">🎮 SAMP Roleplay Server</div>
+                <h2>Welcome to Los Santos-2</h2>
+                <p>Experience the Ultimate GTA San Andreas Multiplayer Server</p>
+                <div class="cta-buttons">
+                    <a href="https://discord.gg/vQEhhqyANY" target="_blank" class="btn btn-primary">Join Server</a>
+                    <a href="https://www.youtube.com/@nafisshahriarabirabir" target="_blank" class="btn btn-secondary">YouTube Channel</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="org-section" id="organization">
+            <div class="section-title">
+                <h2>Noharas E.M.P.I.R.E</h2>
+                <p>Dominant Organization on WTLS-2</p>
+            </div>
+
+            <div class="org-card">
+                <div class="org-info">
+                    <h3>About Us</h3>
+                    <div>
+                        <span class="org-badge">Cyan &amp; Pink</span>
+                        <span class="org-badge pink">Elite Crew</span>
+                    </div>
+                    <p>
+                        Noharas E.M.P.I.R.E stands as the most powerful and prestigious organization on Welcome to Los Santos-2. With a legacy of excellence and dominance, we control the streets with style, power, and purpose. Our members are the elite of the server, representing strength, loyalty, and ambition.
+                    </p>
+                    <p>
+                        From street racing to high-level operations, our organization is known for its sophisticated approach and unwavering commitment to excellence. We are not just a gang—we are an empire.
+                    </p>
+                </div>
+                <div class="org-visual">
+                    <div class="org-logo">👑</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cars-section" id="vehicles">
+            <div class="cars-section-inner">
+                <div class="section-title">
+                    <h2>Fleet of Legends</h2>
+                    <p>Noharas E.M.P.I.R.E Signature Vehicles</p>
+                </div>
+
+                <div class="cars-grid">
+                    <div class="car-card">
+                        <div class="car-image-container">
+                            <img src="https://gta.com.ua/gta-sa/vehicles/infernus.jpg" alt="Infernus" class="car-img">
+                        </div>
+                        <div class="car-info">
+                            <h4>Infernus</h4>
+                            <p>The ultimate supercar in San Andreas. Top tier speed and sharp handling dressed in our colors.</p>
+                        </div>
+                    </div>
+
+                    <div class="car-card">
+                        <div class="car-image-container">
+                            <img src="https://gta.com.ua/gta-sa/vehicles/turismo.jpg" alt="Turismo" class="car-img">
+                        </div>
+                        <div class="car-info">
+                            <h4>Turismo</h4>
+                            <p>High-performance tracing machine modeled after high-end European hypercars. Perfect track dominator.</p>
+                        </div>
+                    </div>
+
+                    <div class="car-card">
+                        <div class="car-image-container">
+                            <img src="https://gta.com.ua/gta-sa/vehicles/bullet.jpg" alt="Bullet" class="car-img">
+                        </div>
+                        <div class="car-info">
+                            <h4>Bullet</h4>
+                            <p>Incredibly nimble, lightning fast acceleration, and classic styling. Remains highly manageable at high speeds.</p>
+                        </div>
+                    </div>
+
+                    <div class="car-card">
+                        <div class="car-image-container">
+                            <img src="https://gta.com.ua/gta-sa/vehicles/cheetah.jpg" alt="Cheetah" class="car-img">
+                        </div>
+                        <div class="car-info">
+                            <h4>Cheetah</h4>
+                            <p>Superb low suspension profile prevents roll overs on sharp high speed turns. Excellent tactical choice.</p>
+                        </div>
+                    </div>
+
+                    <div class="car-card">
+                        <div class="car-image-container">
+                            <img src="https://gta.com.ua/gta-sa/vehicles/jester.jpg" alt="Jester" class="car-img">
+                        </div>
+                        <div class="car-info">
+                            <h4>Jester</h4>
+                            <p>Classic Japanese tuner option. Highly customizable with exceptional agility through tight city alleys.</p>
+                        </div>
+                    </div>
+
+                    <div class="car-card">
+                        <div class="car-image-container">
+                            <img src="https://gta.com.ua/gta-sa/vehicles/elegy.jpg" alt="Elegy" class="car-img">
+                        </div>
+                        <div class="car-info">
+                            <h4>Elegy</h4>
+                            <p>The absolute king of drift on the streets of San Fierro and Los Santos. Elite power layout.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="gallery-section" id="gallery">
+            <div class="section-title">
+                <h2>Empire Chronicles</h2>
+                <p>Latest Actions & Captured Moments from the Server</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://www.gta-multiplayer.cz/downloads/screenshots/normal/screenshot_60475.jpg" alt="WTLS Gameplay 1">
+                    <div class="gallery-overlay"><p>Operational Meeting</p></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://www.gta-multiplayer.cz/downloads/screenshots/normal/screenshot_60430.jpg" alt="WTLS Gameplay 2">
+                    <div class="gallery-overlay"><p>Los Santos Custom Garage Run</p></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://www.gta-multiplayer.cz/downloads/screenshots/normal/screenshot_60410.jpg" alt="WTLS Gameplay 3">
+                    <div class="gallery-overlay"><p>Fleet Gathering</p></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://www.gta-multiplayer.cz/downloads/screenshots/normal/screenshot_60220.jpg" alt="WTLS Gameplay 4">
+                    <div class="gallery-overlay"><p>Street Control Operations</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="leadership-section" id="leadership">
+            <div class="section-title">
+                <h2>Leadership Council</h2>
+                <p>Meet the Architects of E.M.P.I.R.E</p>
+            </div>
+
+            <div class="leadership-grid">
+                <div class="leader-card">
+                    <div class="leader-avatar">👨‍💼</div>
+                    <h4><a href="https://www.gta-multiplayer.cz/en/profile/xhiroshinohara/" target="_blank" class="leader-link">HiroshiNohara</a></h4>
+                    <div class="role">CEO</div>
+                    <p>Visionary leader and founder of Noharas E.M.P.I.R.E. Steering the organization toward legendary status with strategic brilliance and unwavering determination.</p>
+                </div>
+
+                <div class="leader-card">
+                    <div class="leader-avatar">🎯</div>
+                    <h4>BustaBh4vik</h4>
+                    <div class="role">CO-CEO</div>
+                    <p>Second-in-command and strategic partner. Ensures operational excellence and maintains the high standards of our elite organization across all territories.</p>
+                </div>
+            </div>
+        </section>
+
+        <footer id="footer">
+            <p class="community-mention">Part of the <a href="https://www.gta-multiplayer.cz/" target="_blank">GTA-Multiplayer.cz</a> Community</p>
+            <p>&copy; 2026 <span>Welcome to Los Santos-2</span> SAMP Server</p>
+            <p>Noharas E.M.P.I.R.E — Building the Future | <span>Cyan &amp; Pink</span> | Legends Never Die</p>
+            
+            <div class="social-links">
+                <a href="https://discord.gg/vQEhhqyANY" target="_blank" title="Discord">
+                    <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/discord.svg" style="filter: invert(15%) sepia(95%) saturate(3734%) text-align; filter: brightness(0) invert(1);" alt="Discord">
+                </a>
+                <a href="#" title="Facebook">
+                    <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/facebook.svg" style="filter: brightness(0) invert(1);" alt="Facebook">
+                </a>
+                <a href="#" title="Instagram">
+                    <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/instagram.svg" style="filter: brightness(0) invert(1);" alt="Instagram">
+                </a>
+                <a href="https://www.youtube.com/@nafisshahriarabirabir" target="_blank" title="YouTube">
+                    <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/youtube.svg" style="filter: brightness(0) invert(1);" alt="YouTube">
+                </a>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileNav = document.getElementById('mobile-nav');
+        const mobileNavLinks = mobileNav.querySelectorAll('a');
+
+        mobileMenuBtn.addEventListener('click', function() {
+            mobileMenuBtn.classList.toggle('active');
+            mobileNav.classList.toggle('active');
+        });
+
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                mobileMenuBtn.classList.remove('active');
+                mobileNav.classList.remove('active');
+            });
+        });
+
+        document.addEventListener('click', function(event) {
+            const header = document.querySelector('header');
+            if (!header.contains(event.target)) {
+                mobileMenuBtn.classList.remove('active');
+                mobileNav.classList.remove('active');
+            }
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                e.preventDefault();
+                const target = document.querySelector(targetId);
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Scroll observer animations
+        const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.6s ease-out forwards';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.org-card, .car-card, .leader-card, .gallery-item').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
